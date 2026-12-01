@@ -1,0 +1,80 @@
+product_id	product_name	unit_price	remaining_stock
+1	Wireless Noise-Cancelling Headphones	149.99	22
+2	Mechanical Keychron-Style Keyboard	95.00	28
+3	USB-C 8-in-1 Multiport Hub	45.50	35
+4	Merino Wool Crewneck Sweater	68.00	25
+5	Water-Resistant Commuter Jacket	112.00	18
+6	Organic Cotton Chino Trousers	54.00	30
+7	Designing Data-Intensive Applications	48.00	32
+8	Practical SQL & Relational Modeling	36.50	40
+9	Product Strategy & Discovery	32.00	34
+10	Smart HEPA Air Purifier	135.00	16
+11	Precision Pour-Over Electric Kettle	79.00	20
+12	Compact Espresso & Milk Frother	189.00	14
+payment_status	order_count	total_value
+Paid	24	7345.88
+Partial	8	2055.49
+Unpaid	3	797.49
+order_id	order_date	customer_id	customer_name	product_id	product_name	category_name	quantity	unit_price	total_price	order_status	payment_status
+1	2026-08-03	1	Vu Tuan Anh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
+9	2026-09-02	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
+10	2026-09-06	6	Truong Khanh Vy	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Delivered	Paid
+15	2026-09-26	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	3	48.00	144.00	Delivered	Paid
+18	2026-10-02	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
+20	2026-10-10	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
+21	2026-10-14	8	Dinh Phuong Anh	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Delivered	Paid
+24	2026-10-25	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
+30	2026-11-11	1	Vu Tuan Anh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Shipped	Partial
+31	2026-11-14	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Shipped	Partial
+35	2026-11-27	13	Ta Van Kien	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Pending	Unpaid
+1	2026-08-03	1	Vu Tuan Anh	8	Practical SQL & Relational Modeling	Books	1	36.50	36.50	Delivered	Paid
+5	2026-08-21	1	Vu Tuan Anh	8	Practical SQL & Relational Modeling	Books	2	36.50	73.00	Delivered	Paid
+14	2026-09-22	6	Truong Khanh Vy	8	Practical SQL & Relational Modeling	Books	2	36.50	73.00	Delivered	Paid
+16	2026-09-28	7	Ly Hoang Long	8	Practical SQL & Relational Modeling	Books	1	36.50	36.50	Delivered	Paid
+order_date	number_of_orders	unique_customers	total_revenue	avg_order_value
+2026-08-03	1	1	234.49	234.49
+2026-08-08	1	1	340.00	340.00
+2026-08-12	1	1	191.00	191.00
+2026-08-17	1	1	186.00	186.00
+2026-08-21	1	1	222.00	222.00
+2026-08-25	1	1	511.00	511.00
+2026-08-29	1	1	118.00	118.00
+2026-08-30	1	1	345.48	345.48
+2026-09-02	1	1	210.00	210.00
+2026-09-06	1	1	231.00	231.00
+2026-09-10	1	1	540.00	540.00
+2026-09-14	1	1	716.99	716.99
+2026-09-18	1	1	203.99	203.99
+2026-09-22	1	1	573.48	573.48
+2026-09-26	1	1	280.00	280.00
+product_id	product_name	category_name	current_unit_price	initial_stock	remaining_stock	total_quantity_sold	total_revenue	seed_stock_difference
+6	Organic Cotton Chino Trousers	Clothing	54.00	47	30	17	918.00	0
+7	Designing Data-Intensive Applications	Books	48.00	48	32	16	768.00	0
+9	Product Strategy & Discovery	Books	32.00	50	34	16	512.00	0
+1	Wireless Noise-Cancelling Headphones	Electronics	149.99	36	22	14	2099.86	0
+3	USB-C 8-in-1 Multiport Hub	Electronics	45.50	49	35	14	637.00	0
+2	Mechanical Keychron-Style Keyboard	Electronics	95.00	41	28	13	1235.00	0
+8	Practical SQL & Relational Modeling	Books	36.50	52	40	12	438.00	0
+11	Precision Pour-Over Electric Kettle	Home Appliances	79.00	28	20	8	632.00	0
+4	Merino Wool Crewneck Sweater	Clothing	68.00	33	25	8	544.00	0
+10	Smart HEPA Air Purifier	Home Appliances	135.00	23	16	7	945.00	0
+12	Compact Espresso & Milk Frother	Home Appliances	189.00	20	14	6	1134.00	0
+5	Water-Resistant Commuter Jacket	Clothing	112.00	21	18	3	336.00	0
+customer_id	customer_name	email	total_orders	total_order_value	total_payments_received	fully_paid_orders
+6	Truong Khanh Vy	khanhvy.truong@email.com	4	1485.96	1284.36	3
+1	Vu Tuan Anh	tuananh.vu@email.com	4	1438.46	1348.71	3
+5	Ngo Duc Thang	ducthang.ngo@email.com	5	1414.48	976.29	3
+10	Trinh Ngoc Diep	ngocdiep.trinh@email.com	2	920.98	920.98	2
+11	Duong Hai Dang	haidang.duong@email.com	4	853.99	704.99	3
+3	Bui Quang Minh	quangminh.bui@email.com	4	788.00	637.10	2
+2	Dang Mai Linh	mailinh.dang@email.com	2	742.00	742.00	2
+18	Kieu My Duyen	myduyen.kieu@email.com	2	701.99	280.80	0
+9	Phan Quoc Bao	quocbao.phan@email.com	1	540.00	540.00	1
+8	Dinh Phuong Anh	phuonganh.dinh@email.com	2	401.50	401.50	2
+report_year	report_month	total_orders	booked_order_sales	avg_order_value	cash_payments_collected
+2026	10	9	1856.47	206.27	2416.56
+category_id	category_name	orders_count	units_sold	category_revenue
+1	Electronics	6	7	681.47
+3	Books	6	11	432.00
+2	Clothing	5	6	396.00
+4	Home Appliances	3	3	347.00

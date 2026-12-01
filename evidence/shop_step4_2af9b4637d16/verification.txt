@@ -1,0 +1,10 @@
+version	distribution
+8.0.46	MySQL Community Server - GPL
+Isolated schema: shop_step4_2af9b4637d16
+categories	products	customers	orders_count	line_count	payments_count	stock	booked	collected	min_lines	max_lines
+4	12	18	35	94	49	314	10198.86	8323.83	2	4
+PASS: stock, October report, transaction guards, cancellation filter and rollback.
+
+Connection: Local instance MySQL80, via the authenticated MySQL Workbench connection.
+The project verifier used Workbench as its SQL client. All queries, result grids and diagnostics are from MySQL Server.
+The automated transaction and the Workbench screenshots used separate rolled-back test orders in the same schema.

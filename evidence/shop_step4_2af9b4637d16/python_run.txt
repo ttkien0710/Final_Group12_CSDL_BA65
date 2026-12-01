@@ -1,0 +1,51 @@
+﻿========================================================================
+ONLINE SHOP MANAGEMENT SYSTEM - ANALYTICS & REPORTING CONSOLE
+========================================================================
+
+[1] MONTHLY ORDER SALES VS. CASH PAYMENT COLLECTIONS:
+month_label  order_count  booked_order_sales  cash_collections
+   Aug 2026            8             2147.97           2147.97
+   Sep 2026            9             3689.43           2645.15
+   Oct 2026            9             1856.47           2416.56
+   Nov 2026            9             2504.99           1114.15
+
+[2] STORED PROCEDURE OUTPUT: sp_monthly_sales_report(2026, 10)
+ report_year  report_month  total_orders booked_order_sales avg_order_value cash_payments_collected
+        2026            10             9            1856.47          206.27                 2416.56
+
+    Category Breakdown (Oct 2026):
+ category_id   category_name  orders_count units_sold category_revenue
+           1     Electronics             6          7           681.47
+           3           Books             6         11           432.00
+           2        Clothing             5          6           396.00
+           4 Home Appliances             3          3           347.00
+
+[3] TOP-SELLING PRODUCTS (v_top_products):
+ product_id                          product_name   category_name  total_quantity_sold  total_revenue  remaining_stock
+          6         Organic Cotton Chino Trousers        Clothing                   17         918.00               30
+          7 Designing Data-Intensive Applications           Books                   16         768.00               32
+          9          Product Strategy & Discovery           Books                   16         512.00               34
+          1  Wireless Noise-Cancelling Headphones     Electronics                   14        2099.86               22
+          3            USB-C 8-in-1 Multiport Hub     Electronics                   14         637.00               35
+          2    Mechanical Keychron-Style Keyboard     Electronics                   13        1235.00               28
+          8   Practical SQL & Relational Modeling           Books                   12         438.00               40
+         11   Precision Pour-Over Electric Kettle Home Appliances                    8         632.00               20
+          4          Merino Wool Crewneck Sweater        Clothing                    8         544.00               25
+         10               Smart HEPA Air Purifier Home Appliances                    7         945.00               16
+         12       Compact Espresso & Milk Frother Home Appliances                    6        1134.00               14
+          5       Water-Resistant Commuter Jacket        Clothing                    3         336.00               18
+
+[4] TOP 10 MOST ACTIVE CUSTOMERS (v_customer_activity):
+ customer_id   customer_name                    email  total_orders  total_order_value  total_payments_received  fully_paid_orders
+           6 Truong Khanh Vy khanhvy.truong@email.com             4            1485.96                  1284.36                  3
+           1     Vu Tuan Anh     tuananh.vu@email.com             4            1438.46                  1348.71                  3
+           5   Ngo Duc Thang   ducthang.ngo@email.com             5            1414.48                   976.29                  3
+          10 Trinh Ngoc Diep ngocdiep.trinh@email.com             2             920.98                   920.98                  2
+          11  Duong Hai Dang  haidang.duong@email.com             4             853.99                   704.99                  3
+           3  Bui Quang Minh  quangminh.bui@email.com             4             788.00                   637.10                  2
+           2   Dang Mai Linh   mailinh.dang@email.com             2             742.00                   742.00                  2
+          18   Kieu My Duyen   myduyen.kieu@email.com             2             701.99                   280.80                  0
+           9   Phan Quoc Bao   quocbao.phan@email.com             1             540.00                   540.00                  1
+           8 Dinh Phuong Anh phuonganh.dinh@email.com             2             401.50                   401.50                  2
+
+[SUCCESS] CSV reports and 5 PNG charts saved successfully.

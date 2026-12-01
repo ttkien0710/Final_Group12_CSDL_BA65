@@ -1,0 +1,19 @@
+customer_id,customer_name,email,total_orders,total_order_value,total_payments_received,fully_paid_orders
+6,Truong Khanh Vy,khanhvy.truong@email.com,4,1485.96,1284.36,3
+1,Vu Tuan Anh,tuananh.vu@email.com,4,1438.46,1348.71,3
+5,Ngo Duc Thang,ducthang.ngo@email.com,5,1414.48,976.29,3
+10,Trinh Ngoc Diep,ngocdiep.trinh@email.com,2,920.98,920.98,2
+11,Duong Hai Dang,haidang.duong@email.com,4,853.99,704.99,3
+3,Bui Quang Minh,quangminh.bui@email.com,4,788.00,637.10,2
+2,Dang Mai Linh,mailinh.dang@email.com,2,742.00,742.00,2
+18,Kieu My Duyen,myduyen.kieu@email.com,2,701.99,280.80,0
+9,Phan Quoc Bao,quocbao.phan@email.com,1,540.00,540.00,1
+8,Dinh Phuong Anh,phuonganh.dinh@email.com,2,401.50,401.50,2
+13,Ta Van Kien,vankien.ta@email.com,1,390.00,0.00,0
+7,Ly Hoang Long,hoanglong.ly@email.com,2,249.50,249.50,2
+12,Vo Minh Thu,minhthu.vo@email.com,1,186.00,186.00,1
+15,Chu Gia Bao,giabao.chu@email.com,1,86.00,51.60,0
+4,Hoang Thanh Thao,thanhthao.hoang@email.com,0,0.00,0.00,0
+14,Mai Phuong Thuy,phuongthuy.mai@email.com,0,0.00,0.00,0
+16,Luu Thanh Hang,thanhhang.luu@email.com,0,0.00,0.00,0
+17,Ha Tuan Kiet,tuankiet.ha@email.com,0,0.00,0.00,0

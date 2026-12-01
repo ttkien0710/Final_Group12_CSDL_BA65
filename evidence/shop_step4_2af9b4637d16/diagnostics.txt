@@ -1,0 +1,11 @@
+ERROR 1644 (45000): Insufficient stock available for the requested product quantity.
+ERROR 1644 (45000): Payment exceeds the remaining balance of 78.00.
+ERROR 1644 (45000): Payment entries are append-only.
+ERROR 1644 (45000): Payment entries are append-only.
+ERROR 1644 (45000): Items can only be added to a pending order before its first payment.
+ERROR 1644 (45000): Order lines are append-only.
+ERROR 1644 (45000): Order lines are append-only.
+ERROR 1644 (45000): This order has already been paid in full.
+ERROR 1644 (45000): Items can only be added to a pending order before its first payment.
+ERROR 1644 (45000): Cannot record payment for a cancelled order.
+ERROR 1644 (45000): Cannot record payment for an empty order with zero total amount.

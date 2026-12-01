@@ -1,0 +1,2 @@
+categories	products	customers	orders_count	line_count	payments_count	stock	booked	collected	min_lines	max_lines
+4	12	18	35	94	49	314	10198.86	8323.83	2	4

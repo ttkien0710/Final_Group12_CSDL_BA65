@@ -1,0 +1,5 @@
+monthly_sales_vs_collections: 4 rows matched MySQL
+top_products: 12 rows matched MySQL
+category_revenue: 4 rows matched MySQL
+customer_activity: 18 rows matched MySQL
+October procedure and full-period totals matched. All five chart PNGs opened.

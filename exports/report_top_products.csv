@@ -1,0 +1,13 @@
+product_id,product_name,category_name,current_unit_price,remaining_stock,total_quantity_sold,total_revenue
+6,Organic Cotton Chino Trousers,Clothing,54.00,30,17,918.00
+7,Designing Data-Intensive Applications,Books,48.00,32,16,768.00
+9,Product Strategy & Discovery,Books,32.00,34,16,512.00
+1,Wireless Noise-Cancelling Headphones,Electronics,149.99,22,14,2099.86
+3,USB-C 8-in-1 Multiport Hub,Electronics,45.50,35,14,637.00
+2,Mechanical Keychron-Style Keyboard,Electronics,95.00,28,13,1235.00
+8,Practical SQL & Relational Modeling,Books,36.50,40,12,438.00
+11,Precision Pour-Over Electric Kettle,Home Appliances,79.00,20,8,632.00
+4,Merino Wool Crewneck Sweater,Clothing,68.00,25,8,544.00
+10,Smart HEPA Air Purifier,Home Appliances,135.00,16,7,945.00
+12,Compact Espresso & Milk Frother,Home Appliances,189.00,14,6,1134.00
+5,Water-Resistant Commuter Jacket,Clothing,112.00,18,3,336.00
