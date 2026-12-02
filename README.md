@@ -12,7 +12,7 @@
 - `charts/`: Physical ERD (`erd_online_shop.png`) and 5 regenerated 300-DPI analytical charts (`chart1`–`chart5`).
 - `exports/`: Four exported CSV datasets formatted to two decimal places (`report_monthly_sales_vs_collections.csv`, `report_category_revenue.csv`, `report_top_products.csv`, `report_customer_activity.csv`).
 - `evidence/shop_step4_2af9b4637d16/`: Live MySQL Server 8.0.46 logs (`server.txt`, `seed.txt`, `transaction.txt`, `diagnostics.txt`, `after_rollback.txt`, `verification.txt`, `python_run.txt`, `python_checks.txt`) and 9 screenshots (`01_seed_counts.png`–`09_python_execution.png`).
-- `report/Final_Group12_CSDL_BA65.docx` and `report/Final_Group12_CSDL_BA65.pdf`: Final APA 7th Edition technical report with synchronized SQL/Python listings, tables, live Workbench/console screenshots, and charts.
+- `report/Final_Group12_CSDL_BA65.pdf`: Final technical report formatted to APA 7th Edition standards (with justified body alignment, synchronized SQL/Python listings, tables, live Workbench/console screenshots, and charts).
 - `.env.example` & `requirements.txt`: Template database connection settings and Python package requirements.
 
 ## Quick Setup (Windows / Cross-Platform)

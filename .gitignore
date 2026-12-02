@@ -9,6 +9,9 @@ __pycache__/
 venv/
 env/
 
+# Keep Word drafts local; publish PDF report only
+*.docx
+
 # OS & Editor
 .DS_Store
 Thumbs.db
