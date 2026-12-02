@@ -1,0 +1,45 @@
+Connection: Local instance MySQL80 (MySQL Server 8.0.46), captured 2026-12-02
+
+## counts
+orders_count	payments_count	booked	collected
+35	49	10198.86	8323.83
+
+## v_order_details
+order_id	order_date	customer_name	product_name	quantity	total_price	order_status	payment_status
+1	2026-08-03	Vu Tuan Anh	Designing Data-Intensive Applications	1	48.00	Delivered	Paid
+1	2026-08-03	Vu Tuan Anh	Practical SQL & Relational Modeling	1	36.50	Delivered	Paid
+1	2026-08-03	Vu Tuan Anh	Wireless Noise-Cancelling Headphones	1	149.99	Delivered	Paid
+2	2026-08-08	Ngo Duc Thang	Mechanical Keychron-Style Keyboard	2	190.00	Delivered	Paid
+2	2026-08-08	Ngo Duc Thang	Organic Cotton Chino Trousers	1	54.00	Delivered	Paid
+
+## v_order_details_summary
+active_lines	active_orders	line_value
+94	35	10198.86
+
+## v_daily_sales
+order_date	number_of_orders	unique_customers	total_revenue	avg_order_value
+2026-08-03	1	1	234.49	234.49
+2026-08-08	1	1	340.00	340.00
+2026-08-12	1	1	191.00	191.00
+2026-08-17	1	1	186.00	186.00
+2026-08-21	1	1	222.00	222.00
+
+## v_daily_sales_summary
+sales_days	orders_count	revenue
+35	35	10198.86
+
+## v_top_products
+product_id	product_name	category_name	total_quantity_sold	total_revenue	remaining_stock
+6	Organic Cotton Chino Trousers	Clothing	17	918.00	30
+7	Designing Data-Intensive Applications	Books	16	768.00	32
+9	Product Strategy & Discovery	Books	16	512.00	34
+1	Wireless Noise-Cancelling Headphones	Electronics	14	2099.86	22
+3	USB-C 8-in-1 Multiport Hub	Electronics	14	637.00	35
+
+## v_customer_activity
+customer_id	customer_name	total_orders	total_order_value	total_payments_received	fully_paid_orders
+6	Truong Khanh Vy	4	1485.96	1284.36	3
+1	Vu Tuan Anh	4	1438.46	1348.71	3
+5	Ngo Duc Thang	5	1414.48	976.29	3
+10	Trinh Ngoc Diep	2	920.98	920.98	2
+11	Duong Hai Dang	4	853.99	704.99	3

@@ -1,4 +1,4 @@
-"""Run the project's Step 4 checks on a new, isolated MySQL schema."""
+"""Load the SQL script into a new, isolated MySQL schema and run the edge-case tests."""
 import argparse
 from collections import Counter
 from datetime import datetime, timezone

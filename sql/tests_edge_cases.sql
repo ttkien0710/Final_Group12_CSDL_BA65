@@ -2,11 +2,11 @@
 -- TRANSACTION-ISOLATED EDGE-CASE & TRIGGER VERIFICATION SUITE
 -- Requires: MySQL 8.0.16+ (InnoDB)
 --
--- IMPORTANT:
---   All tests below run inside a single uncommitted transaction (START TRANSACTION
---   ... ROLLBACK) so that baseline seed data and Python analytics remain 100%
---   reproducible. Execute expected-error statements individually
---   in MySQL Workbench within the same session, then execute ROLLBACK at the end.
+-- How to run:
+--   All tests run inside one transaction (START TRANSACTION ... ROLLBACK), so
+--   the sample data is unchanged afterwards. In MySQL Workbench, run the
+--   statements that are expected to fail one at a time in the same session,
+--   then run ROLLBACK at the end.
 -- ============================================================================
 USE online_shop_db;
 
@@ -29,7 +29,7 @@ SELECT product_id, product_name, stock_quantity FROM products WHERE product_id =
 SELECT order_id, total_amount, order_status, payment_status FROM orders WHERE order_id = @test_order_id;
 
 -- ----------------------------------------------------------------------------
--- Additional inventory check (before the first installment): Negative Edge Case - Insufficient Stock Rejection
+-- TEST 2: Ordering more units than are in stock is rejected
 -- Uses Product #12 (not yet in @test_order_id) so UNIQUE(order_id, product_id)
 -- is not violated first. Expect SQLSTATE '45000': Insufficient stock available.
 -- ----------------------------------------------------------------------------
@@ -37,7 +37,7 @@ INSERT INTO order_details (order_id, product_id, quantity, unit_price)
 VALUES (@test_order_id, 12, 999, 189.00);
 
 -- ----------------------------------------------------------------------------
--- TEST 2: Partial Payment -> Full Payment Lifecycle via trg_after_payment_insert
+-- TEST 3: Partial Payment -> Full Payment Lifecycle via trg_after_payment_insert
 -- ----------------------------------------------------------------------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
 VALUES (@test_order_id, '2026-11-29', 80.00, 'credit card');
@@ -112,7 +112,7 @@ INSERT INTO payments (order_id, payment_date, amount, payment_method)
 VALUES (@empty_order_id, '2026-11-30', 25.00, 'cash on delivery');
 
 -- ----------------------------------------------------------------------------
--- CLEANUP: Roll back all test mutations so baseline analytics remain untouched
+-- CLEANUP: Undo every change made by the tests above
 -- ----------------------------------------------------------------------------
 ROLLBACK;
 

@@ -310,7 +310,7 @@ INSERT INTO categories (category_id, category_name, description) VALUES
     (3, 'Books', 'Technical manuals, business strategy books, data science guides, and modern fiction.'),
     (4, 'Home Appliances', 'Compact kitchen appliances, air quality devices, and smart home utilities.');
 
--- Note: password_hash values are 60-character bcrypt-formatted demonstration placeholders (not production credentials)
+-- password_hash holds sample bcrypt hashes; no real passwords are stored.
 INSERT INTO employees (employee_id, full_name, role, email, password_hash) VALUES
     (1, 'Nguyen Minh Quan', 'Super Admin', 'quan.nguyen@novashop.vn', '$2b$12$RpWsKuBuH0OQINwoIaWATvwVwkCGZtnYdOsKnWXc4zFVQuy0/41rR'),
     (2, 'Tran Thu Ha', 'Catalog Manager', 'ha.tran@novashop.vn', '$2b$12$NoMVocpwqPwQfr8geI0SnQVId6U4R9wG/AMTkJ093lKMWR.6d2c8O'),
@@ -318,7 +318,7 @@ INSERT INTO employees (employee_id, full_name, role, email, password_hash) VALUE
     (4, 'Pham Bao Chau', 'Operations Lead', 'chau.pham@novashop.vn', '$2b$12$Ywc5YdOPJ1OuvuUh5n8pi1gKi2OCFF9MdBxHGWeRLUhkMLc5Tg6tf'),
     (5, 'Do Gia Huy', 'Product Coordinator', 'huy.do@novashop.vn', '$2b$12$i.F73o.ENZq0gB6CvYRl/lhA.31wIaKnquOdFoSdMQC65S0Sz3jUs');
 
--- Note: stock_quantity is initialized to (seeded order demand + target ending inventory)
+-- stock_quantity is the opening stock; the order lines below deduct from it.
 INSERT INTO products (product_id, product_name, description, category_id, unit_price, stock_quantity, created_by_employee_id) VALUES
     (1, 'Wireless Noise-Cancelling Headphones', 'Over-ear Bluetooth 5.3 ANC headphones with 35-hour battery life.', 1, 149.99, 36, 2),
     (2, 'Mechanical Keychron-Style Keyboard', '75% hot-swappable tactile mechanical keyboard with aluminum frame.', 1, 95.00, 41, 2),
@@ -358,9 +358,9 @@ INSERT INTO customers (customer_id, full_name, email, phone_number, shipping_add
 
 -- ============================================================================
 -- STEP 5: INSERT ORDER HEADERS (total_amount = 0.00; updated by trigger)
--- Note: All 35 seeded orders are active so stock deductions reconcile 100%
---       with reported units sold. Cancelled-order rejection is tested in
---       sql/tests_edge_cases.sql inside a rolled-back transaction.
+-- All 35 sample orders are active, so the units deducted from stock equal
+-- the units reported as sold. Cancelled orders are tested separately in
+-- sql/tests_edge_cases.sql inside a rolled-back transaction.
 -- ============================================================================
 
 INSERT INTO orders (order_id, customer_id, order_date, shipping_address, total_amount, order_status, payment_status) VALUES
@@ -555,7 +555,7 @@ INSERT INTO payments (payment_id, order_id, payment_date, amount, payment_method
     (48, 31, '2026-11-17', 56.10, 'credit card'),
     (49, 32, '2026-11-21', 134.40, 'credit card');
 
--- Apply the original fulfillment snapshot after all items and installments exist.
+-- Set the delivery status once all order lines and payments are loaded.
 UPDATE orders SET order_status = 'Delivered' WHERE order_id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29);
 UPDATE orders SET order_status = 'Shipped' WHERE order_id IN (25, 26, 30, 31, 32);
 

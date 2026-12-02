@@ -200,7 +200,10 @@ def generate_charts(df_monthly, df_cat_rev, df_top_prod, df_cust_act, df_orders_
     for idx, (_, row) in enumerate(df_cust10.iterrows()):
         val = row["total_order_value"]
         paid = row["total_payments_received"]
-        ax.annotate(f"${val:,.2f}  ({int(row['total_orders'])} ord | Paid: USD {paid:,.0f})",
+        n_orders = int(row["total_orders"])
+        order_word = "order" if n_orders == 1 else "orders"
+        # "\$" keeps Matplotlib from reading the two dollar signs as a math expression.
+        ax.annotate(f"\\${val:,.2f}  ({n_orders} {order_word} | paid \\${paid:,.2f})",
                     xy=(val, idx), xytext=(6, 0), textcoords="offset points",
                     ha="left", va="center", fontsize=8.3, fontweight="bold", color=TEXT_DARK)
     ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.8)
