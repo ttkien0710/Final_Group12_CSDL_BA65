@@ -1,89 +1,280 @@
-USE shop_step4_2af9b4637d16;
-START TRANSACTION;
-CALL sp_create_order(1, '2026-11-29', '18 Ba Trieu, Hoan Kiem, Ha Noi', @test_order_id);
-SELECT @test_order_id AS newly_created_order_id;
+--------------
+START TRANSACTION
+--------------
+
+--------------
+CALL sp_create_order(1, '2026-11-29', '18 Ba Trieu, Hoan Kiem, Ha Noi', @test_order_id)
+--------------
+
+--------------
+SELECT @test_order_id AS newly_created_order_id
+--------------
+
 newly_created_order_id
 36
-SELECT product_id, product_name, stock_quantity FROM products WHERE product_id = 11;
+--------------
+SELECT product_id, product_name, stock_quantity FROM products WHERE product_id = 11
+--------------
+
 product_id	product_name	stock_quantity
 11	Precision Pour-Over Electric Kettle	20
+--------------
 INSERT INTO order_details (order_id, product_id, quantity, unit_price)
-VALUES (@test_order_id, 11, 2, 79.00);
-SELECT product_id, product_name, stock_quantity FROM products WHERE product_id = 11;
+VALUES (@test_order_id, 11, 2, 79.00)
+--------------
+
+--------------
+SELECT product_id, product_name, stock_quantity FROM products WHERE product_id = 11
+--------------
+
 product_id	product_name	stock_quantity
 11	Precision Pour-Over Electric Kettle	18
-SELECT order_id, total_amount, order_status, payment_status FROM orders WHERE order_id = @test_order_id;
+--------------
+SELECT order_id, total_amount, order_status, payment_status FROM orders WHERE order_id = @test_order_id
+--------------
+
 order_id	total_amount	order_status	payment_status
 36	158.00	Pending	Unpaid
+--------------
 INSERT INTO order_details (order_id, product_id, quantity, unit_price)
-VALUES (@test_order_id, 12, 999, 189.00);
+VALUES (@test_order_id, 12, 999, 189.00)
+--------------
+
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@test_order_id, '2026-11-29', 80.00, 'credit card');
+VALUES (@test_order_id, '2026-11-29', 80.00, 'credit card')
+--------------
+
+--------------
 SELECT order_id AS partial_order_id, total_amount, amount_paid, order_status, payment_status
-FROM orders WHERE order_id = @test_order_id;
+FROM orders WHERE order_id = @test_order_id
+--------------
+
 partial_order_id	total_amount	amount_paid	order_status	payment_status
 36	158.00	80.00	Pending	Partial
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@test_order_id, '2026-11-29', 78.01, 'bank transfer');
-UPDATE payments SET amount = 79.00 WHERE order_id = @test_order_id;
-DELETE FROM payments WHERE order_id = @test_order_id;
-SELECT stock_quantity INTO @stock_before FROM products WHERE product_id = 12;
+VALUES (@test_order_id, '2026-11-29', 78.01, 'bank transfer')
+--------------
+
+--------------
+UPDATE payments SET amount = 79.00 WHERE order_id = @test_order_id
+--------------
+
+--------------
+DELETE FROM payments WHERE order_id = @test_order_id
+--------------
+
+--------------
+SELECT stock_quantity INTO @stock_before FROM products WHERE product_id = 12
+--------------
+
+--------------
 INSERT INTO order_details (order_id, product_id, quantity, unit_price)
-VALUES (@test_order_id, 12, 1, 189.00);
-UPDATE order_details SET quantity = 3 WHERE order_id = @test_order_id AND product_id = 11;
-DELETE FROM order_details WHERE order_id = @test_order_id AND product_id = 11;
+VALUES (@test_order_id, 12, 1, 189.00)
+--------------
+
+--------------
+UPDATE order_details SET quantity = 3 WHERE order_id = @test_order_id AND product_id = 11
+--------------
+
+--------------
+DELETE FROM order_details WHERE order_id = @test_order_id AND product_id = 11
+--------------
+
+--------------
 SELECT total_amount = 158.00 AND amount_paid = 80.00 AND payment_status = 'Partial'
        AND (SELECT COUNT(*) = 1 AND SUM(amount) = 80.00 FROM payments WHERE order_id = @test_order_id)
        AND (SELECT COUNT(*) FROM order_details WHERE order_id = @test_order_id) = 1
        AND (SELECT stock_quantity FROM products WHERE product_id = 12) = @stock_before
        AND (SELECT stock_quantity FROM products WHERE product_id = 11) = 18 AS partial_lock_pass
-FROM orders WHERE order_id = @test_order_id;
+FROM orders WHERE order_id = @test_order_id
+--------------
+
 partial_lock_pass
 1
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@test_order_id, '2026-11-30', 78.00, 'bank transfer');
+VALUES (@test_order_id, '2026-11-30', 78.00, 'bank transfer')
+--------------
+
+--------------
 SELECT order_id AS paid_order_id, total_amount, amount_paid, order_status, payment_status
-FROM orders WHERE order_id = @test_order_id;
+FROM orders WHERE order_id = @test_order_id
+--------------
+
 paid_order_id	total_amount	amount_paid	order_status	payment_status
 36	158.00	158.00	Pending	Paid
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@test_order_id, '2026-11-30', 0.01, 'cash on delivery');
+VALUES (@test_order_id, '2026-11-30', 0.01, 'cash on delivery')
+--------------
+
+--------------
 INSERT INTO order_details (order_id, product_id, quantity, unit_price)
-VALUES (@test_order_id, 12, 1, 189.00);
+VALUES (@test_order_id, 12, 1, 189.00)
+--------------
+
+--------------
 SELECT total_amount = 158.00 AND amount_paid = 158.00 AND payment_status = 'Paid'
        AND (SELECT COUNT(*) = 2 AND SUM(amount) = 158.00 FROM payments WHERE order_id = @test_order_id)
        AND (SELECT COUNT(*) FROM order_details WHERE order_id = @test_order_id) = 1
        AND (SELECT stock_quantity FROM products WHERE product_id = 12) = @stock_before
        AS full_lock_pass
-FROM orders WHERE order_id = @test_order_id;
+FROM orders WHERE order_id = @test_order_id
+--------------
+
 full_lock_pass
 1
-CALL sp_create_order(2, '2026-11-30', '45 Nguyen Chi Thanh, Dong Da, Ha Noi', @cancelled_order_id);
+--------------
+CALL sp_create_order(2, '2026-11-30', '45 Nguyen Chi Thanh, Dong Da, Ha Noi', @cancelled_order_id)
+--------------
+
+--------------
 INSERT INTO order_details (order_id, product_id, quantity, unit_price)
-VALUES (@cancelled_order_id, 9, 1, 32.00);
+VALUES (@cancelled_order_id, 9, 1, 32.00)
+--------------
+
+--------------
 SELECT (SELECT COUNT(*) FROM order_details WHERE order_id = @cancelled_order_id) = 1
        AND (SELECT COUNT(*) FROM v_order_details WHERE order_id = @cancelled_order_id) = 1
-       AS active_line_visible;
+       AS active_line_visible
+--------------
+
 active_line_visible
 1
-UPDATE orders SET order_status = 'Cancelled' WHERE order_id = @cancelled_order_id;
+--------------
+UPDATE orders SET order_status = 'Cancelled' WHERE order_id = @cancelled_order_id
+--------------
+
+--------------
 SELECT (SELECT COUNT(*) FROM order_details WHERE order_id = @cancelled_order_id) = 1
        AND (SELECT COUNT(*) FROM v_order_details WHERE order_id = @cancelled_order_id) = 0
-       AS cancelled_line_hidden;
+       AS cancelled_line_hidden
+--------------
+
 cancelled_line_hidden
 1
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@cancelled_order_id, '2026-11-30', 32.00, 'credit card');
-CALL sp_create_order(3, '2026-11-30', '112 Tran Duy Hung, Cau Giay, Ha Noi', @empty_order_id);
+VALUES (@cancelled_order_id, '2026-11-30', 32.00, 'credit card')
+--------------
+
+--------------
+CALL sp_create_order(3, '2026-11-30', '112 Tran Duy Hung, Cau Giay, Ha Noi', @empty_order_id)
+--------------
+
+--------------
 INSERT INTO payments (order_id, payment_date, amount, payment_method)
-VALUES (@empty_order_id, '2026-11-30', 25.00, 'cash on delivery');
-ROLLBACK;
-SELECT COUNT(*) AS baseline_orders FROM orders;
+VALUES (@empty_order_id, '2026-11-30', 25.00, 'cash on delivery')
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Cancelled' WHERE order_id = @test_order_id
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Delivered' WHERE order_id = @cancelled_order_id
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Shipped' WHERE order_id = @empty_order_id
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Shipped' WHERE order_id = @test_order_id
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Delivered' WHERE order_id = @test_order_id
+--------------
+
+--------------
+UPDATE orders SET order_status = 'Pending' WHERE order_id = @test_order_id
+--------------
+
+--------------
+SELECT order_status = 'Delivered' AND payment_status = 'Paid' AS status_flow_pass
+FROM orders WHERE order_id = @test_order_id
+--------------
+
+status_flow_pass
+1
+--------------
+SELECT order_status = 'Cancelled' AS cancelled_stays_cancelled
+FROM orders WHERE order_id = @cancelled_order_id
+--------------
+
+cancelled_stays_cancelled
+1
+--------------
+UPDATE orders SET total_amount = 1, amount_paid = 999, payment_status = 'Paid'
+WHERE order_id = @test_order_id
+--------------
+
+--------------
+INSERT INTO orders (customer_id, order_date, shipping_address, total_amount, amount_paid, payment_status)
+VALUES (4, '2026-11-30', '27 Le Van Luong, Thanh Xuan, Ha Noi', 500.00, 500.00, 'Paid')
+--------------
+
+--------------
+SELECT total_amount = 158.00 AND amount_paid = 158.00 AS totals_unchanged
+FROM orders WHERE order_id = @test_order_id
+--------------
+
+totals_unchanged
+1
+--------------
+CALL sp_create_order(6, '2026-11-30', '14 Phan Chu Trinh, Hoan Kiem, Ha Noi', @price_order_id)
+--------------
+
+--------------
+INSERT INTO order_details (order_id, product_id, quantity, unit_price)
+VALUES (@price_order_id, 12, 1, 0.01)
+--------------
+
+--------------
+SELECT od.unit_price = 189.00 AND o.total_amount = 189.00 AS catalog_price_pass
+FROM order_details od JOIN orders o ON o.order_id = od.order_id
+WHERE od.order_id = @price_order_id
+--------------
+
+catalog_price_pass
+1
+--------------
+INSERT INTO payments (order_id, payment_date, amount, payment_method)
+VALUES (@price_order_id, '2020-01-01', 10.00, 'credit card')
+--------------
+
+--------------
+UPDATE orders SET order_date = '2026-12-31' WHERE order_id = @test_order_id
+--------------
+
+--------------
+SELECT (SELECT COUNT(*) FROM payments WHERE order_id = @price_order_id) = 0
+       AND (SELECT order_date FROM orders WHERE order_id = @test_order_id) = '2026-11-29'
+       AS payment_date_pass
+--------------
+
+payment_date_pass
+1
+--------------
+ROLLBACK
+--------------
+
+--------------
+SELECT COUNT(*) AS baseline_orders FROM orders
+--------------
+
 baseline_orders
 35
-SELECT COUNT(*) AS baseline_payments FROM payments;
+--------------
+SELECT COUNT(*) AS baseline_payments FROM payments
+--------------
+
 baseline_payments
 49
+--------------
 SELECT COUNT(*) AS mismatched_payment_orders
 FROM orders o
 LEFT JOIN (
@@ -95,6 +286,8 @@ WHERE o.amount_paid <> COALESCE(p.received, 0.00)
        WHEN COALESCE(p.received, 0.00) = 0 THEN 'Unpaid'
        WHEN p.received < o.total_amount THEN 'Partial'
        ELSE 'Paid'
-   END;
+   END
+--------------
+
 mismatched_payment_orders
 0

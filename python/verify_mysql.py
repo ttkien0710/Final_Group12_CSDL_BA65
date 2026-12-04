@@ -79,6 +79,14 @@ def main():
         "This order has already been paid in full.": 1,
         "Cannot record payment for a cancelled order.": 1,
         "Cannot record payment for an empty order with zero total amount.": 1,
+        "Only undelivered orders without payments can be cancelled.": 1,
+        "A cancelled order cannot change status.": 1,
+        "An order without items cannot be shipped or delivered.": 1,
+        "Order status can only move forward from Pending to Shipped to Delivered.": 1,
+        "Order totals and payment status are set by triggers and cannot be edited directly.": 1,
+        "New orders must start as Pending and Unpaid with zero amounts.": 1,
+        "Payment date cannot be earlier than the order date.": 1,
+        "The order date cannot be later than a recorded payment.": 1,
     })
     # One connection preserves session variables and the transaction through the expected errors.
     result = run_client(command + ["--verbose"], case_sql, force=True)
@@ -88,7 +96,9 @@ def main():
     actual = Counter(re.sub(r"^ERROR 1644 \(45000\)(?: at line \d+)?: ", "", line) for line in errors)
     require(actual == expected, f"Unexpected MySQL diagnostics. See {evidence}")
     for label, value in {"partial_lock_pass":"1", "full_lock_pass":"1", "active_line_visible":"1",
-                         "cancelled_line_hidden":"1", "baseline_orders":"35", "baseline_payments":"49",
+                         "cancelled_line_hidden":"1", "status_flow_pass":"1", "cancelled_stays_cancelled":"1",
+                         "totals_unchanged":"1", "catalog_price_pass":"1", "payment_date_pass":"1",
+                         "baseline_orders":"35", "baseline_payments":"49",
                          "mismatched_payment_orders":"0"}.items():
         require(rows(result.stdout, label)[0] == [value], label + " failed")
     order_id = rows(result.stdout, "newly_created_order_id")[0][0]
@@ -109,7 +119,8 @@ def main():
     require(baseline.splitlines()[-1].split("\t") == ["4","12","18","35","94","49","314","10198.86","8323.83","2","4"],
             "Post-rollback seed baseline differs")
     print(baseline, end="")
-    print("PASS: stock, October report, transaction guards, cancellation filter and rollback.")
+    print("PASS: stock, October report, transaction guards, order status rules, catalog prices,")
+    print("      payment dates, cancellation filter and rollback.")
     print("Evidence:", evidence)
 
 

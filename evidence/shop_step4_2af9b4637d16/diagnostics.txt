@@ -1,11 +1,19 @@
-ERROR 1644 (45000): Insufficient stock available for the requested product quantity.
-ERROR 1644 (45000): Payment exceeds the remaining balance of 78.00.
-ERROR 1644 (45000): Payment entries are append-only.
-ERROR 1644 (45000): Payment entries are append-only.
-ERROR 1644 (45000): Items can only be added to a pending order before its first payment.
-ERROR 1644 (45000): Order lines are append-only.
-ERROR 1644 (45000): Order lines are append-only.
-ERROR 1644 (45000): This order has already been paid in full.
-ERROR 1644 (45000): Items can only be added to a pending order before its first payment.
-ERROR 1644 (45000): Cannot record payment for a cancelled order.
-ERROR 1644 (45000): Cannot record payment for an empty order with zero total amount.
+ERROR 1644 (45000) at line 36: Insufficient stock available for the requested product quantity.
+ERROR 1644 (45000) at line 48: Payment exceeds the remaining balance of 78.00.
+ERROR 1644 (45000) at line 52: Payment entries are append-only.
+ERROR 1644 (45000) at line 53: Payment entries are append-only.
+ERROR 1644 (45000) at line 57: Items can only be added to a pending order before its first payment.
+ERROR 1644 (45000) at line 59: Order lines are append-only.
+ERROR 1644 (45000) at line 60: Order lines are append-only.
+ERROR 1644 (45000) at line 74: This order has already been paid in full.
+ERROR 1644 (45000) at line 78: Items can only be added to a pending order before its first payment.
+ERROR 1644 (45000) at line 103: Cannot record payment for a cancelled order.
+ERROR 1644 (45000) at line 111: Cannot record payment for an empty order with zero total amount.
+ERROR 1644 (45000) at line 119: Only undelivered orders without payments can be cancelled.
+ERROR 1644 (45000) at line 121: A cancelled order cannot change status.
+ERROR 1644 (45000) at line 123: An order without items cannot be shipped or delivered.
+ERROR 1644 (45000) at line 127: Order status can only move forward from Pending to Shipped to Delivered.
+ERROR 1644 (45000) at line 137: Order totals and payment status are set by triggers and cannot be edited directly.
+ERROR 1644 (45000) at line 139: New orders must start as Pending and Unpaid with zero amounts.
+ERROR 1644 (45000) at line 159: Payment date cannot be earlier than the order date.
+ERROR 1644 (45000) at line 162: The order date cannot be later than a recorded payment.

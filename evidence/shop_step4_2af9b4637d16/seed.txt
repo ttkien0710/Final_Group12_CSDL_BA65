@@ -16,21 +16,21 @@ Paid	24	7345.88
 Partial	8	2055.49
 Unpaid	3	797.49
 order_id	order_date	customer_id	customer_name	product_id	product_name	category_name	quantity	unit_price	total_price	order_status	payment_status
-1	2026-08-03	1	Vu Tuan Anh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
-9	2026-09-02	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
-10	2026-09-06	6	Truong Khanh Vy	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Delivered	Paid
-15	2026-09-26	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	3	48.00	144.00	Delivered	Paid
-18	2026-10-02	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
-20	2026-10-10	11	Duong Hai Dang	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
-21	2026-10-14	8	Dinh Phuong Anh	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Delivered	Paid
-24	2026-10-25	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Delivered	Paid
-30	2026-11-11	1	Vu Tuan Anh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Shipped	Partial
-31	2026-11-14	3	Bui Quang Minh	7	Designing Data-Intensive Applications	Books	1	48.00	48.00	Shipped	Partial
-35	2026-11-27	13	Ta Van Kien	7	Designing Data-Intensive Applications	Books	2	48.00	96.00	Pending	Unpaid
-1	2026-08-03	1	Vu Tuan Anh	8	Practical SQL & Relational Modeling	Books	1	36.50	36.50	Delivered	Paid
-5	2026-08-21	1	Vu Tuan Anh	8	Practical SQL & Relational Modeling	Books	2	36.50	73.00	Delivered	Paid
-14	2026-09-22	6	Truong Khanh Vy	8	Practical SQL & Relational Modeling	Books	2	36.50	73.00	Delivered	Paid
-16	2026-09-28	7	Ly Hoang Long	8	Practical SQL & Relational Modeling	Books	1	36.50	36.50	Delivered	Paid
+1	2026-08-03	1	Vu Tuan Anh	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Delivered	Paid
+8	2026-08-30	6	Truong Khanh Vy	1	Wireless Noise-Cancelling Headphones	Electronics	2	149.99	299.98	Delivered	Paid
+12	2026-09-14	10	Trinh Ngoc Diep	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Delivered	Paid
+13	2026-09-18	10	Trinh Ngoc Diep	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Delivered	Paid
+14	2026-09-22	6	Truong Khanh Vy	1	Wireless Noise-Cancelling Headphones	Electronics	2	149.99	299.98	Delivered	Paid
+17	2026-09-30	1	Vu Tuan Anh	1	Wireless Noise-Cancelling Headphones	Electronics	3	149.99	449.97	Delivered	Paid
+19	2026-10-06	5	Ngo Duc Thang	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Delivered	Paid
+20	2026-10-10	11	Duong Hai Dang	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Delivered	Paid
+25	2026-10-28	18	Kieu My Duyen	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Shipped	Partial
+34	2026-11-24	5	Ngo Duc Thang	1	Wireless Noise-Cancelling Headphones	Electronics	1	149.99	149.99	Pending	Unpaid
+2	2026-08-08	5	Ngo Duc Thang	2	Mechanical Keychron-Style Keyboard	Electronics	2	95.00	190.00	Delivered	Paid
+4	2026-08-17	12	Vo Minh Thu	2	Mechanical Keychron-Style Keyboard	Electronics	1	95.00	95.00	Delivered	Paid
+5	2026-08-21	1	Vu Tuan Anh	2	Mechanical Keychron-Style Keyboard	Electronics	1	95.00	95.00	Delivered	Paid
+11	2026-09-10	9	Phan Quoc Bao	2	Mechanical Keychron-Style Keyboard	Electronics	2	95.00	190.00	Delivered	Paid
+16	2026-09-28	7	Ly Hoang Long	2	Mechanical Keychron-Style Keyboard	Electronics	1	95.00	95.00	Delivered	Paid
 order_date	number_of_orders	unique_customers	total_revenue	avg_order_value
 2026-08-03	1	1	234.49	234.49
 2026-08-08	1	1	340.00	340.00

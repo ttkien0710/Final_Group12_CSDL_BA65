@@ -112,6 +112,59 @@ INSERT INTO payments (order_id, payment_date, amount, payment_method)
 VALUES (@empty_order_id, '2026-11-30', 25.00, 'cash on delivery');
 
 -- ----------------------------------------------------------------------------
+-- TEST 6: Order status changes are guarded by trg_before_order_update
+-- Expect four SQLSTATE '45000' rejections; the allowed forward moves succeed.
+-- ----------------------------------------------------------------------------
+-- @test_order_id is fully paid, so it cannot be cancelled.
+UPDATE orders SET order_status = 'Cancelled' WHERE order_id = @test_order_id;
+-- A cancelled order cannot be reopened.
+UPDATE orders SET order_status = 'Delivered' WHERE order_id = @cancelled_order_id;
+-- An order without items cannot be shipped.
+UPDATE orders SET order_status = 'Shipped' WHERE order_id = @empty_order_id;
+-- Moving forward is allowed; moving back to Pending is rejected.
+UPDATE orders SET order_status = 'Shipped' WHERE order_id = @test_order_id;
+UPDATE orders SET order_status = 'Delivered' WHERE order_id = @test_order_id;
+UPDATE orders SET order_status = 'Pending' WHERE order_id = @test_order_id;
+SELECT order_status = 'Delivered' AND payment_status = 'Paid' AS status_flow_pass
+FROM orders WHERE order_id = @test_order_id; -- Expect: 1.
+SELECT order_status = 'Cancelled' AS cancelled_stays_cancelled
+FROM orders WHERE order_id = @cancelled_order_id; -- Expect: 1.
+
+-- ----------------------------------------------------------------------------
+-- TEST 7: Trigger-maintained totals cannot be written directly
+-- Expect two SQLSTATE '45000' rejections.
+-- ----------------------------------------------------------------------------
+UPDATE orders SET total_amount = 1, amount_paid = 999, payment_status = 'Paid'
+WHERE order_id = @test_order_id;
+INSERT INTO orders (customer_id, order_date, shipping_address, total_amount, amount_paid, payment_status)
+VALUES (4, '2026-11-30', '27 Le Van Luong, Thanh Xuan, Ha Noi', 500.00, 500.00, 'Paid');
+SELECT total_amount = 158.00 AND amount_paid = 158.00 AS totals_unchanged
+FROM orders WHERE order_id = @test_order_id; -- Expect: 1.
+
+-- ----------------------------------------------------------------------------
+-- TEST 8: Order lines always use the catalog price
+-- The $0.01 price sent here is replaced by the $189.00 catalog price of Product #12.
+-- ----------------------------------------------------------------------------
+CALL sp_create_order(6, '2026-11-30', '14 Phan Chu Trinh, Hoan Kiem, Ha Noi', @price_order_id);
+INSERT INTO order_details (order_id, product_id, quantity, unit_price)
+VALUES (@price_order_id, 12, 1, 0.01);
+SELECT od.unit_price = 189.00 AND o.total_amount = 189.00 AS catalog_price_pass
+FROM order_details od JOIN orders o ON o.order_id = od.order_id
+WHERE od.order_id = @price_order_id; -- Expect: 1.
+
+-- ----------------------------------------------------------------------------
+-- TEST 9: Payment dates cannot be earlier than the order date
+-- Expect two SQLSTATE '45000' rejections.
+-- ----------------------------------------------------------------------------
+INSERT INTO payments (order_id, payment_date, amount, payment_method)
+VALUES (@price_order_id, '2020-01-01', 10.00, 'credit card');
+-- @test_order_id was paid on 2026-11-29, so its order date cannot move past that day.
+UPDATE orders SET order_date = '2026-12-31' WHERE order_id = @test_order_id;
+SELECT (SELECT COUNT(*) FROM payments WHERE order_id = @price_order_id) = 0
+       AND (SELECT order_date FROM orders WHERE order_id = @test_order_id) = '2026-11-29'
+       AS payment_date_pass; -- Expect: 1.
+
+-- ----------------------------------------------------------------------------
 -- CLEANUP: Undo every change made by the tests above
 -- ----------------------------------------------------------------------------
 ROLLBACK;

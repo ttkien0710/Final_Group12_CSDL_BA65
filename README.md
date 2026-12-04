@@ -10,8 +10,8 @@ Final project for Database System Management, Group 12 (BA65). The database runs
 | Path | Contents |
 |---|---|
 | `report/Final_Group12_CSDL_BA65.pdf` | Final report |
-| `sql/online_shop_management.sql` | Creates the database: 7 tables, 6 triggers, 2 stored procedures, sample data, 4 views and check queries |
-| `sql/tests_edge_cases.sql` | Trigger and payment tests, run inside one transaction and rolled back at the end |
+| `sql/online_shop_management.sql` | Creates the database: 7 tables, 9 triggers, 2 stored procedures, sample data, 4 views and check queries |
+| `sql/tests_edge_cases.sql` | Trigger, payment and order status tests, run inside one transaction and rolled back at the end |
 | `python/online_shop_analytics.py` | Reads the views and the monthly procedure, prints the reports, writes the CSV files and draws the charts |
 | `python/verify_mysql.py` | Loads the SQL script into a separate test schema and checks the test results automatically |
 | `charts/` | ERD (`erd_online_shop.png`) and the 5 charts made by the Python script |
@@ -47,10 +47,14 @@ Final project for Database System Management, Group 12 (BA65). The database runs
 ## Main business rules
 - Items can be added to an order only while it is `Pending` and nothing has been paid. Order lines and payments cannot be edited or deleted afterwards.
 - An order can be paid in several installments. Each payment updates `amount_paid` and `payment_status` (`Unpaid`, `Partial`, `Paid`). A payment is rejected if the order is empty, cancelled or already paid, or if it is larger than the amount still owed.
+- Order lines always take the current catalog price from `products`, whatever price is sent.
+- Order status only moves forward: `Pending`, `Shipped`, `Delivered`. An order can be cancelled only before delivery and before any payment, and a cancelled order cannot be reopened. An order without items cannot be shipped.
+- `total_amount`, `amount_paid` and `payment_status` are set by the triggers only and cannot be edited directly.
+- A payment cannot be dated before its order.
 - Reports leave out cancelled orders. Stock is checked against sales for all 12 products: 448 units at the start, 134 sold, 314 left.
 
 ## Automatic check (optional)
 ```bash
 python python/verify_mysql.py
 ```
-On Windows, add `--client "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`. To avoid typing the password, you can also add `--login-path` after setting it up with `mysql_config_editor`. The script creates a new test schema named `shop_step4_<id>`, checks that all 11 expected errors occur and that payments match their orders after the rollback, and saves its logs under `evidence/`.
+On Windows, add `--client "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`. To avoid typing the password, you can also add `--login-path` after setting it up with `mysql_config_editor`. The script creates a new test schema named `shop_step4_<id>`, checks that all 19 expected errors occur and that payments match their orders after the rollback, and saves its logs under `evidence/`.

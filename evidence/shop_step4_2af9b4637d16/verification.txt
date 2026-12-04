@@ -3,7 +3,11 @@ version	distribution
 Isolated schema: shop_step4_2af9b4637d16
 categories	products	customers	orders_count	line_count	payments_count	stock	booked	collected	min_lines	max_lines
 4	12	18	35	94	49	314	10198.86	8323.83	2	4
-PASS: stock, October report, transaction guards, cancellation filter and rollback.
+PASS: stock, October report, transaction guards, order status rules, catalog prices,
+      payment dates, cancellation filter and rollback.
 
-Client: MySQL Workbench 8.0, connection "Local instance MySQL80".
-The Workbench screenshots use their own test order, which was also rolled back.
+Run on 2026-12-04 with python/verify_mysql.py, reusing the schema name of the first run,
+and the mysql 8.0 command-line client.
+The Workbench screenshots were taken in this schema before the order status, catalog
+price and payment date rules were added. The rows they show are the same under the
+current script. The test order in those screenshots was also rolled back.

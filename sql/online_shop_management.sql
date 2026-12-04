@@ -6,11 +6,11 @@
 --
 -- Execution Order:
 --   1. Database & Table Definitions (7 Core Tables in 3NF)
---   2. Triggers (Inventory Deduction & Payment Status Automation)
+--   2. Triggers (Order Rules, Catalog Pricing, Inventory & Payment Automation)
 --   3. Stored Procedures (sp_create_order & sp_monthly_sales_report)
 --   4. Base Seed Data (Categories, Employees, Products, Customers)
 --   5. Order Headers (Initialized at total_amount = 0.00, payment_status = 'Unpaid')
---   6. Order Details (Fires trg_after_order_detail_insert to deduct stock & sum totals)
+--   6. Order Details (Fire the order line triggers to set prices, deduct stock & sum totals)
 --   7. Payment Records (Fires trg_after_payment_insert to update payment_status)
 --   8. Analytical Views (4 Multi-Table Views, ONLY_FULL_GROUP_BY Compliant)
 --   9. Verification Queries
@@ -76,6 +76,12 @@ CREATE TABLE orders (
     order_status ENUM('Pending', 'Shipped', 'Delivered', 'Cancelled') NOT NULL DEFAULT 'Pending',
     payment_status ENUM('Unpaid', 'Partial', 'Paid') NOT NULL DEFAULT 'Unpaid',
     CONSTRAINT chk_orders_total_amount CHECK (total_amount >= 0),
+    CONSTRAINT chk_orders_amount_paid CHECK (amount_paid >= 0 AND amount_paid <= total_amount),
+    CONSTRAINT chk_orders_payment_status CHECK (
+        (payment_status = 'Unpaid' AND amount_paid = 0)
+        OR (payment_status = 'Partial' AND amount_paid > 0 AND amount_paid < total_amount)
+        OR (payment_status = 'Paid' AND amount_paid > 0 AND amount_paid = total_amount)
+    ),
     CONSTRAINT fk_orders_customer
         FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
         ON UPDATE CASCADE ON DELETE RESTRICT
@@ -118,10 +124,91 @@ CREATE INDEX idx_payments_payment_date ON payments(payment_date);
 CREATE INDEX idx_payments_order_id ON payments(order_id);
 
 -- ============================================================================
--- STEP 2: TRIGGERS (INVENTORY & PAYMENT AUTOMATION)
+-- STEP 2: TRIGGERS (ORDER RULES, PRICING, INVENTORY & PAYMENT AUTOMATION)
 -- ============================================================================
 
 DELIMITER //
+
+CREATE TRIGGER trg_before_order_insert
+BEFORE INSERT ON orders
+FOR EACH ROW
+BEGIN
+    IF NEW.order_status <> 'Pending' OR NEW.total_amount <> 0
+       OR NEW.amount_paid <> 0 OR NEW.payment_status <> 'Unpaid' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'New orders must start as Pending and Unpaid with zero amounts.';
+    END IF;
+END //
+
+CREATE TRIGGER trg_before_order_update
+BEFORE UPDATE ON orders
+FOR EACH ROW
+BEGIN
+    DECLARE v_line_total DECIMAL(12, 2);
+    DECLARE v_paid_total DECIMAL(12, 2);
+
+    -- total_amount, amount_paid and payment_status must always match the
+    -- order lines and payments behind them, so only the triggers can change them.
+    IF NEW.total_amount <> OLD.total_amount OR NEW.amount_paid <> OLD.amount_paid
+       OR NEW.payment_status <> OLD.payment_status THEN
+        SELECT COALESCE(SUM(quantity * unit_price), 0.00) INTO v_line_total
+        FROM order_details WHERE order_id = NEW.order_id;
+        SELECT COALESCE(SUM(amount), 0.00) INTO v_paid_total
+        FROM payments WHERE order_id = NEW.order_id;
+        IF NEW.total_amount <> v_line_total OR NEW.amount_paid <> v_paid_total
+           OR NEW.payment_status <> CASE
+               WHEN v_paid_total = 0 THEN 'Unpaid'
+               WHEN v_paid_total < v_line_total THEN 'Partial'
+               ELSE 'Paid'
+           END THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Order totals and payment status are set by triggers and cannot be edited directly.';
+        END IF;
+    END IF;
+
+    -- Fulfillment moves forward only: Pending -> Shipped -> Delivered.
+    -- Cancelling is allowed only before delivery and before any payment.
+    IF NEW.order_status <> OLD.order_status THEN
+        IF OLD.order_status = 'Cancelled' THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'A cancelled order cannot change status.';
+        ELSEIF NEW.order_status = 'Cancelled' THEN
+            IF OLD.order_status = 'Delivered' OR OLD.amount_paid > 0 THEN
+                SIGNAL SQLSTATE '45000'
+                    SET MESSAGE_TEXT = 'Only undelivered orders without payments can be cancelled.';
+            END IF;
+        ELSEIF NEW.order_status = 'Pending' OR OLD.order_status = 'Delivered' THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Order status can only move forward from Pending to Shipped to Delivered.';
+        ELSEIF NEW.total_amount = 0 THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'An order without items cannot be shipped or delivered.';
+        END IF;
+    END IF;
+
+    -- A payment can never be dated before its order.
+    IF NEW.order_date > OLD.order_date
+       AND NEW.order_date > (SELECT MIN(payment_date) FROM payments WHERE order_id = NEW.order_id) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'The order date cannot be later than a recorded payment.';
+    END IF;
+END //
+
+CREATE TRIGGER trg_before_order_detail_insert
+BEFORE INSERT ON order_details
+FOR EACH ROW
+BEGIN
+    DECLARE v_catalog_price DECIMAL(10, 2);
+
+    -- Record the catalog price at the time of sale, whatever price was sent.
+    SELECT unit_price INTO v_catalog_price
+    FROM products WHERE product_id = NEW.product_id;
+    IF v_catalog_price IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'The product does not exist.';
+    END IF;
+    SET NEW.unit_price = v_catalog_price;
+END //
 
 CREATE TRIGGER trg_after_order_detail_insert
 AFTER INSERT ON order_details
@@ -181,11 +268,12 @@ FOR EACH ROW
 BEGIN
     DECLARE v_order_total DECIMAL(12, 2) DEFAULT 0.00;
     DECLARE v_order_status VARCHAR(20);
+    DECLARE v_order_date DATE;
     DECLARE v_total_paid DECIMAL(12, 2) DEFAULT 0.00;
     DECLARE v_error_message VARCHAR(128);
 
-    SELECT total_amount, order_status, amount_paid
-    INTO v_order_total, v_order_status, v_total_paid
+    SELECT total_amount, order_status, amount_paid, order_date
+    INTO v_order_total, v_order_status, v_total_paid, v_order_date
     FROM orders
     WHERE order_id = NEW.order_id FOR UPDATE;
 
@@ -195,6 +283,9 @@ BEGIN
     ELSEIF v_order_status = 'Cancelled' THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Cannot record payment for a cancelled order.';
+    ELSEIF NEW.payment_date < v_order_date THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Payment date cannot be earlier than the order date.';
     ELSEIF v_total_paid >= v_order_total THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'This order has already been paid in full.';
@@ -402,6 +493,8 @@ INSERT INTO orders (order_id, customer_id, order_date, shipping_address, total_a
 
 -- ============================================================================
 -- STEP 6: INSERT ORDER DETAILS (Triggers stock deduction & total_amount sum)
+-- unit_price is copied from products.unit_price by trg_before_order_detail_insert;
+-- the prices below are the catalog prices at the time of sale.
 -- ============================================================================
 
 INSERT INTO order_details (order_detail_id, order_id, product_id, quantity, unit_price) VALUES
